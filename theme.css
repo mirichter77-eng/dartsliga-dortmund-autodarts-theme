@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.0
+   Version 1.1
    ========================================= */
 
 /* Gesamthintergrund */
@@ -27,4 +27,31 @@ body {
 /* Restpunkte des aktiven Spielers */
 .bg-raspberry-slush-diagonal .font-number.font-bold {
     color: #d4af37 !important;
+}
+
+/* Schwarz-goldene Bedienleiste */
+[class~="bg-[#042963]"] {
+    background: linear-gradient(135deg, #101010, #252525) !important;
+    border: 1px solid #d4af37 !important;
+}
+
+/* Goldene Hauptbuttons */
+[class~="bg-[#042963]"] button.bg-blue-60:not(:disabled) {
+    background: linear-gradient(135deg, #f1d77a, #b8860b) !important;
+    color: #080808 !important;
+}
+
+/* Symbole der goldenen Buttons */
+[class~="bg-[#042963]"] button.bg-blue-60:not(:disabled) svg {
+    color: #080808 !important;
+}
+
+/* Zurueck-Button */
+[class~="bg-[#042963]"] button.border-outline-high {
+    background: #151515 !important;
+    border-color: #d4af37 !important;
+    color: #d4af37 !important;
+}/* Schwarzes Symbol im linken goldenen Button */
+[class~="bg-[#042963]"] button.bg-blue-60:not(:disabled) svg path {
+    fill: #080808 !important;
 }
