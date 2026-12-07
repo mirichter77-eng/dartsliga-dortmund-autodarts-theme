@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.4
+   Version 1.5
    ========================================= */
 
 /* Gesamthintergrund */
@@ -87,4 +87,9 @@ body {
         ),
         url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/skyline.png")
         center bottom / cover no-repeat fixed !important;
+}
+
+/* Halbtransparente Wurfverläufe */
+.relative.grid.grid-cols-2.grid-rows-6.bg-black-80 {
+    background-color: rgba(22, 24, 28, 0.75) !important;
 }
