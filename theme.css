@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.5
+   Version 1.6
    ========================================= */
 
 /* Gesamthintergrund */
@@ -92,4 +92,20 @@ body {
 /* Halbtransparente Wurfverläufe */
 .relative.grid.grid-cols-2.grid-rows-6.bg-black-80 {
     background-color: rgba(22, 24, 28, 0.75) !important;
+}
+
+/* Dartsliga Dortmund - Ligalogo */
+img[src="/logo_text.svg"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/logo.jpg") !important;
+    height: 76px !important;
+    width: 76px !important;
+    border-radius: 50% !important;
+}
+
+/* Schwarz-goldene Navigationsleiste */
+header.relative.flex.h-16.shrink-0 {
+    height: 88px !important;
+    background-color: #080808 !important;
+    border-bottom: 2px solid #d4af37 !important;
+    border-image: none !important;
 }
