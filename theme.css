@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.2
+   Version 1.3
    ========================================= */
 
 /* Gesamthintergrund */
@@ -71,4 +71,9 @@ body {
 }/* Schwarzes Dart-Symbol beim Leggewinn */
 .bg-game-shot-diagonal .rotate-45 svg path {
     fill: #080808 !important;
+}/* Goldene Checkout-Vorschläge */
+.text-checkout-suggestion,
+.text-checkout-suggestion span {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
 }
