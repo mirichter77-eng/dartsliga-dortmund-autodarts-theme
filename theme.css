@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.7
+   Version 1.8
    ========================================= */
 
 /* Gesamthintergrund */
@@ -227,4 +227,49 @@ button.hover-border-glow::after {
         #d4af37,
         #8b6914
     ) !important;
+}
+
+/* Golden Play – Spielmoduskacheln */
+button.bg-black-85.flex-col.text-left {
+    background: linear-gradient(
+        135deg,
+        rgba(30, 25, 12, 0.85),
+        rgba(8, 8, 8, 0.85)
+    ) !important;
+    border: 1px solid rgba(212, 175, 55, 0.6) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Goldener Hover-Effekt */
+button.bg-black-85.flex-col.text-left:hover {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4) !important;
+}/* Golden Game Mode Titles */
+button.bg-black-85.flex-col.text-left p.min-w-0.text-base.font-bold {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}/* Golden Page Titles */
+h1[data-slot="page-title"] {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}/* Golden Game Mode Section Headings */
+div.flex.flex-col.gap-3.pt-5 > p.font-display.text-2xl.font-normal {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}/* Dartsliga Dortmund Page Logo */
+div.flex.min-w-0.items-center.gap-3:has(> h1[data-slot="page-title"]) > svg[viewBox="0 0 401 347"] {
+    display: none !important;
+}
+
+div.flex.min-w-0.items-center.gap-3:has(> h1[data-slot="page-title"]):has(> svg[viewBox="0 0 401 347"])::before {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/logo.jpg") center / contain no-repeat;
+    border-radius: 50%;
+}/* Remove original Autodarts background glow */
+img[src*="/assets/bg-glow-"] {
+    display: none !important;
 }
