@@ -1,0 +1,30 @@
+/* =========================================
+   DARTSLIGA DORTMUND
+   AUTODARTS BLACK & GOLD THEME
+   Version 1.0
+   ========================================= */
+
+/* Gesamthintergrund */
+body {
+    background: radial-gradient(
+        ellipse at bottom,
+        #302510 0%,
+        #080808 70%
+    ) fixed !important;
+}
+
+/* Aktives Spielerfeld */
+.bg-raspberry-slush-diagonal {
+    background-image: linear-gradient(
+        135deg,
+        #101010,
+        #252525
+    ) !important;
+
+    box-shadow: inset 0 0 0 2px #d4af37 !important;
+}
+
+/* Restpunkte des aktiven Spielers */
+.bg-raspberry-slush-diagonal .font-number.font-bold {
+    color: #d4af37 !important;
+}
