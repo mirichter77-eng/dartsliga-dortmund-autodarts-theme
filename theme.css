@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.3
+   Version 1.4
    ========================================= */
 
 /* Gesamthintergrund */
@@ -76,4 +76,15 @@ body {
 .text-checkout-suggestion span {
     color: #d4af37 !important;
     -webkit-text-fill-color: #d4af37 !important;
+}
+
+/* Dortmunder Skyline */
+body {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/skyline.png")
+        center bottom / cover no-repeat fixed !important;
 }
