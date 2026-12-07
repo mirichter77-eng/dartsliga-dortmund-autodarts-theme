@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.8
+   Version 1.9
    ========================================= */
 
 /* Gesamthintergrund */
@@ -272,4 +272,45 @@ div.flex.min-w-0.items-center.gap-3:has(> h1[data-slot="page-title"]):has(> svg[
 }/* Remove original Autodarts background glow */
 img[src*="/assets/bg-glow-"] {
     display: none !important;
+}
+/* Golden Lobby Cards */
+main[class*="--gameplay-bar-height"] div[data-slot="card"] {
+    background: rgba(10, 10, 10, 0.75) !important;
+    border: 1px solid rgba(212, 175, 55, 0.5) !important;
+}
+/* Goldene Lobby-Überschriften */
+[data-slot="card-title"].font-display {
+    color: #d4af37 !important;
+}
+/* Goldener Spielmodus in der Lobby */
+[data-slot="card"] p.flex-1.font-display.text-2xl.font-normal {
+    color: #d4af37 !important;
+}
+/* Schwarz-goldene Lobby-Buttons */
+[data-slot="card"] .flex.gap-3.pt-2 button.bg-blue-60 {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Goldener Hover-Effekt */
+[data-slot="card"] .flex.gap-3.pt-2 button.bg-blue-60:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+/* Schwarz-goldene Lobby-Fußleiste */
+.flex.flex-col.gap-4.bg-midnight-diagonal.pt-4 {
+    background: rgba(8, 8, 8, 0.85) !important;
+    border-top: 1px solid #d4af37 !important;
+}
+/* Lobby – Chatbutton */
+button[aria-label="Chat öffnen"] {
+    background: linear-gradient(
+        135deg,
+        #101010,
+        #302510
+    ) !important;
+
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
 }
