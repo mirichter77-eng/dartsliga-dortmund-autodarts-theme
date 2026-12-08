@@ -314,3 +314,478 @@ button[aria-label="Chat öffnen"] {
     border: 1px solid #d4af37 !important;
     color: #ffffff !important;
 }
+/* Version 2.0 – Golden Match Results */
+
+/* Matchauswertung – Spielerfelder */
+.relative.w-full.overflow-clip[style*="--color-fushia-80"],
+.relative.w-full.overflow-clip[style*="--color-teal-60"] {
+    background: linear-gradient(
+        135deg,
+        #101010,
+        #302510
+    ) !important;
+
+    box-shadow: inset 0 0 0 1px #d4af37 !important;
+}
+
+/* Matchauswertung – Ergebniszahlen */
+.relative.w-full.overflow-clip[style*="--color-fushia-80"] .font-number,
+.relative.w-full.overflow-clip[style*="--color-teal-60"] .font-number {
+    color: #d4af37 !important;
+}
+/* Matchauswertung – Golden Glass Statistikfelder */
+[data-slot="tabs-content"] .flex.flex-col.gap-6.rounded-2xl.bg-card.p-5,
+[data-slot="tabs-content"] .overflow-hidden.rounded-xl.bg-card {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+}
+/* Matchauswertung – Goldene Statistikwerte */
+[data-slot="tabs-content"] span.font-number[style*="--color-teal-60"],
+[data-slot="tabs-content"] span.font-number[style*="--color-fushia-80"] {
+    background: linear-gradient(
+        135deg,
+        #80601a,
+        #d4af37,
+        #f5df91
+    ) !important;
+
+    color: #000000 !important;
+    text-shadow: none !important;
+}
+/* Matchauswertung – Statistikbalken Hintergrund */
+[data-slot="tabs-content"] .relative.h-3.flex-1.overflow-hidden.rounded-full {
+    background: #252525 !important;
+}
+
+/* Matchauswertung – Silberne Statistikbalken */
+[data-slot="tabs-content"] .relative.h-3.flex-1.overflow-hidden.rounded-full > .absolute.h-full.rounded-full {
+    background: linear-gradient(
+        90deg,
+        #707070,
+        #c0c0c0
+    ) !important;
+}
+
+/* Matchauswertung – Goldene Statistikbalken */
+[data-slot="tabs-content"] .relative.h-3.flex-1.overflow-hidden.rounded-full > .absolute.h-full.rounded-full[style*="--background-image-brand-blue-horizontal"] {
+    background: linear-gradient(
+        90deg,
+        #80601a,
+        #d4af37,
+        #f5df91
+    ) !important;
+}
+/* Matchauswertung – Goldene Überschrift */
+[data-slot="tabs"] h2.font-display.text-2xl {
+    color: #d4af37 !important;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* Matchauswertung – Weiße Statistikbeschriftungen */
+[data-slot="tabs-content"] .bg-card .text-muted-foreground {
+    color: #ffffff !important;
+}
+/* Matchauswertung – Matchfilter */
+[data-slot="tabs"] button[data-slot="button"].border-outline-high.ellipse-overlay {
+    background: linear-gradient(
+        135deg,
+        #101010,
+        #302510
+    ) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Matchfilter – Goldener Hover-Effekt */
+[data-slot="tabs"] button[data-slot="button"].border-outline-high.ellipse-overlay:hover {
+    background: linear-gradient(
+        135deg,
+        #302510,
+        #504018
+    ) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+/* Matchauswertung – Leg-Auswahlleiste */
+[data-slot="tabs"] .w-full.rounded-xl.bg-card {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+}
+
+/* Matchauswertung – Nicht ausgewählte Legs */
+[data-slot="tabs"] .w-full.rounded-xl.bg-card button.rounded-full {
+    background: #252525 !important;
+    color: #ffffff !important;
+    border: 1px solid #80601a !important;
+}
+
+/* Matchauswertung – Aktive Leg-Auswahl */
+[data-slot="tabs"] .w-full.rounded-xl.bg-card button.rounded-full.bg-mono-white {
+    background: linear-gradient(
+        135deg,
+        #80601a,
+        #d4af37,
+        #f5df91
+    ) !important;
+    color: #000000 !important;
+    border: 1px solid #d4af37 !important;
+}
+/* Matchauswertung – Statistik-Reiter */
+[data-slot="tabs-list"][data-variant="line"] button[data-slot="tabs-trigger"] {
+    color: #ffffff !important;
+}
+
+/* Aktiver Reiter */
+[data-slot="tabs-list"][data-variant="line"] button[data-slot="tabs-trigger"][data-active] {
+    color: #d4af37 !important;
+    border-bottom-color: #d4af37 !important;
+}
+
+/* Goldener Hover-Effekt */
+[data-slot="tabs-list"][data-variant="line"] button[data-slot="tabs-trigger"]:hover {
+    color: #f5df91 !important;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+/* Heatmaps – Golden Glass Spielerauswahl */
+[data-slot="tabs-content"] button.rounded-xl.bg-card.gap-2\.5 {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Heatmaps – Goldener Hover-Effekt */
+[data-slot="tabs-content"] button.rounded-xl.bg-card.gap-2\.5:hover {
+    background: rgba(48, 37, 16, 0.9) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+/* Heatmaps – Goldene Trennlinie */
+[data-slot="tabs-content"] .absolute.w-0\.5.bg-blue-50 {
+    background: #d4af37 !important;
+}
+
+/* Heatmaps – Goldener Schieberegler */
+[data-slot="tabs-content"] .cursor-ew-resize.rounded-full.bg-blue-50 {
+    background: linear-gradient(135deg, #80601a, #d4af37, #f5df91) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6) !important;
+}
+/* Aufschlüsselung – Golden Glass Diagramm */
+[data-slot="tabs-content"] .rounded-xl.bg-card.px-4.pt-6.pb-4 {
+    background: rgba(8, 8, 8, 0.85) !important;
+    border: 1px solid #d4af37 !important;
+}
+
+/* Aufschlüsselung – Goldene Überschriften */
+[data-slot="tabs-content"] .flex.flex-col.gap-10 h3.text-heading-2 {
+    color: #d4af37 !important;
+}
+/* Aufschlüsselung – Golden Glass Spielerfelder */
+[data-slot="tabs-content"] .flex.flex-col.gap-10 .flex.gap-2 > .bg-card {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border-left: 1px solid #d4af37 !important;
+    border-right: 1px solid #d4af37 !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2) !important;
+}
+
+/* Oberer goldener Rahmen */
+[data-slot="tabs-content"] .flex.flex-col.gap-10 .rounded-t-xl.bg-card {
+    border-top: 1px solid #d4af37 !important;
+}
+
+/* Unterer goldener Rahmen */
+[data-slot="tabs-content"] .flex.flex-col.gap-10 .rounded-b-xl.bg-card {
+    border-bottom: 1px solid #d4af37 !important;
+}
+/* Aufschlüsselung – Goldene Restpunktanzeigen */
+[data-slot="tabs-content"] .flex.flex-col.gap-10 .bg-card .w-12.bg-muted {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #80601a !important;
+    color: #d4af37 !important;
+}
+
+/* Goldene Restpunktzahlen */
+[data-slot="tabs-content"] .flex.flex-col.gap-10 .bg-card .w-12.bg-muted span {
+    color: #d4af37 !important;
+}
+/* Aufschlüsselung – Aufnahmenummern-Spalte */
+[data-slot="tabs-content"] .flex.w-11.shrink-0.flex-col > .flex.flex-col.rounded-xl.bg-card {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+}
+
+/* Aufschlüsselung – Goldene Aufnahmenummern */
+[data-slot="tabs-content"] .flex.w-11.shrink-0.flex-col span.font-number {
+    color: #d4af37 !important;
+}
+/* Online – Golden Glass Effect */
+[data-slot="card"].bg-black-80 {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+}
+/* Online – Spielmodus-Kacheln */
+[data-slot="card-content"] .grid.grid-cols-2 > button.rounded-xl {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #80601a !important;
+}
+
+/* Online – Goldener Hover-Effekt */
+[data-slot="card-content"] .grid.grid-cols-2 > button.rounded-xl:hover {
+    background: rgba(48, 37, 16, 0.9) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+/* Online – Öffentliche Lobbies */
+[data-slot="card-content"] a[href="/online/lobbies"].bg-black-85 {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #80601a !important;
+}
+
+/* Online – Öffentliche Lobbies Hover */
+[data-slot="card-content"] a[href="/online/lobbies"].bg-black-85:hover {
+    background: rgba(48, 37, 16, 0.9) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+/* Online – Goldene Spielmodus-Zahlen */
+[data-slot="card-content"] .grid.grid-cols-2 > button .font-number {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Online – Goldenes Cricket-Logo */
+[data-slot="card-content"] .grid.grid-cols-2 > button img[alt="Cricket"] {
+    filter: brightness(0) saturate(100%)
+        invert(75%) sepia(65%) saturate(500%)
+        hue-rotate(5deg) brightness(95%)
+        contrast(90%) !important;
+}
+/* Online – Goldenes Personensymbol */
+[data-slot="card-content"] a[href="/online/lobbies"] svg[data-icon="people-group"] {
+    color: #d4af37 !important;
+    fill: #d4af37 !important;
+}
+/* Online – Goldene aktive Spielmodus-Auswahl */
+[data-slot="card-content"] .grid.grid-cols-2 > button.brand-gradient-border {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    border-image: none !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.6) !important;
+}/* Online – Originalen Auswahlrahmen entfernen */
+[data-slot="card-content"] .grid.grid-cols-2 > button.brand-gradient-border::before,
+[data-slot="card-content"] .grid.grid-cols-2 > button.brand-gradient-border::after {
+    display: none !important;
+}
+/* Online – Goldener Reglerknopf */
+[data-slot="card"] [data-slot="slider-thumb"] {
+    background: #d4af37 !important;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6) !important;
+}
+
+/* Online – Dunkle Reglerleiste */
+[data-slot="card"] [data-slot="slider-track"] {
+    background: #303030 !important;
+}
+
+/* Online – Goldener aktiver Reglerbereich */
+[data-slot="card"] [data-slot="slider-range"] {
+    background: #d4af37 !important;
+}
+/* Online – Match finden (deaktiviert) */
+.mx-auto.max-w-md.px-4.py-2 > button:disabled {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #80601a !important;
+    color: #999999 !important;
+}
+
+/* Online – Match finden (aktiviert) */
+.mx-auto.max-w-md.px-4.py-2 > button:enabled {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+
+/* Online – Match finden Hover */
+.mx-auto.max-w-md.px-4.py-2 > button:enabled:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.7) !important;
+}
+/* Online – Lobby erstellen */
+.flex.items-center.gap-4 > button.bg-blue-60 {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Online – Lobby erstellen Hover */
+.flex.items-center.gap-4 > button.bg-blue-60:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+/* Online – Goldenes Personensymbol */
+.flex.aspect-square.rounded-full > svg[data-icon="users"] {
+    color: #d4af37 !important;
+    fill: #d4af37 !important;
+}
+/* Online – Golden Glass Lobby-Kacheln */
+ul.flex.flex-col.gap-2 > li > button.bg-black-85.rounded-2xl.animate-in {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+}
+
+/* Online – Lobby-Kacheln Hover */
+ul.flex.flex-col.gap-2 > li > button.bg-black-85.rounded-2xl.animate-in:hover {
+    background: rgba(48, 37, 16, 0.9) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5) !important;
+}
+/* Online – Keine offenen Lobbys */
+.flex.flex-col.items-center.justify-center.gap-6 p.text-center.font-display {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Online – Goldene Lobby-Überschriften */
+ul.flex.flex-col.gap-2 > li > button.bg-black-85 span.truncate.font-display.text-2xl {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Dialogfenster – Golden Glass Effect */
+[role="dialog"].bg-drawer {
+    background: rgba(8, 8, 8, 0.90) !important;
+    border: 1px solid #d4af37 !important;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25) !important;
+}
+/* Dialogfenster – Goldene Überschriften */
+[role="dialog"].bg-drawer h2.text-mono-white {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Globale goldene Scrollbalken */
+* {
+    scrollbar-width: thin !important;
+    scrollbar-color: #806b30 transparent !important;
+}
+/* Spieleinstellungen – Schwarzer Innenbereich */
+[role="dialog"] [data-drawer-content] .bg-drawer {
+    background: #080808 !important;
+}
+
+/* Spieleinstellungen – Auswahlfelder */
+[role="dialog"] .input-container {
+    background: #181818 !important;
+    border: 1px solid #806b30 !important;
+}
+
+/* Spieleinstellungen – Inaktive Auswahl */
+[role="dialog"] [data-slot="toggle-group-item"][aria-pressed="false"] {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Spieleinstellungen – Aktive Auswahl */
+[role="dialog"] [data-slot="toggle-group-item"][aria-pressed="true"] {
+    background: linear-gradient(135deg, #80601a, #d4af37, #f5df8a) !important;
+    color: #080808 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Spieleinstellungen – Plus und Minus */
+[role="dialog"] [data-slot="number-field-decrement"],
+[role="dialog"] [data-slot="number-field-increment"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #806b30 !important;
+    color: #d4af37 !important;
+}
+
+/* Spieleinstellungen – Schließen-Button */
+[role="dialog"] button.bg-blue-60 {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Spieleinstellungen – Schließen-Button Hover */
+[role="dialog"] button.bg-blue-60:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35) !important;
+}
+/* Dialogfenster – Hintergrundfarbe */
+[role="dialog"].bg-drawer,
+[role="dialog"] .bg-drawer {
+    background: #080808 !important;
+    background-image: none !important;
+}
+
+/* Spieleinstellungen – Leg-Einstellungen */
+[role="dialog"] [data-slot="field"] .rounded-2xl {
+    background: #181818 !important;
+}
+
+/* Spieleinstellungen – Spielkarte */
+[role="dialog"] [data-slot="card"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #806b30 !important;
+}
+
+/* Spieleinstellungen – X01-Kennzeichnung */
+[role="dialog"] .text-game-x01 {
+    background: rgba(212, 175, 55, 0.15) !important;
+    color: #d4af37 !important;
+}
+/* Lobby – Goldene X01-Kennzeichnung */
+[data-slot="card"] .text-game-x01 {
+    background: rgba(212, 175, 55, 0.15) !important;
+    color: #d4af37 !important;
+}
+/* Chat – Schwarz-goldene Schnellnachrichten */
+[role="dialog"] button[class*="bg-[#F7F8FA]"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Chat – Schnellnachrichten Hover */
+[role="dialog"] button[class*="bg-[#F7F8FA]"]:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    border-color: #d4af37 !important;
+    color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}
+/* Chat – Eingabefeld */
+[role="dialog"] form.bg-mono-white {
+    background: #181818 !important;
+    border: 1px solid #806b30 !important;
+    border-radius: 8px !important;
+}
+
+/* Chat – Eingabefeld aktiv */
+[role="dialog"] form.bg-mono-white:focus-within {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}
+
+/* Chat – Eingabeschrift */
+[role="dialog"] form.bg-mono-white input {
+    background: transparent !important;
+    color: #ffffff !important;
+    caret-color: #d4af37 !important;
+}
+
+/* Chat – Platzhaltertext */
+[role="dialog"] form.bg-mono-white input::placeholder {
+    color: #999999 !important;
+}
+
+/* Chat – Emoji- und Senden-Symbol */
+[role="dialog"] form.bg-mono-white button {
+    color: #d4af37 !important;
+}
+
+/* Chat – Symbole Hover */
+[role="dialog"] form.bg-mono-white button:hover:not(:disabled) {
+    color: #f5df8a !important;
+}
+
+/* Chat – Senden deaktiviert */
+[role="dialog"] form.bg-mono-white button:disabled {
+    color: #666666 !important;
+}
