@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.9
+   Version 1.10
    ========================================= */
 
 /* Gesamthintergrund */
@@ -788,4 +788,59 @@ ul.flex.flex-col.gap-2 > li > button.bg-black-85 span.truncate.font-display.text
 /* Chat – Senden deaktiviert */
 [role="dialog"] form.bg-mono-white button:disabled {
     color: #666666 !important;
+}
+/* Lobby – Schwarz-goldene Spielparameter */
+[data-slot="card"] div.rounded-full[class~="bg-mono-white/10"] {
+    background: rgba(15, 15, 15, 0.90) !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+/* Lobby – Öffentliche Lobby Kennzeichnung */
+[data-slot="card"] div.rounded-full.brand-gradient-border {
+    background: rgba(212, 175, 55, 0.12) !important;
+    border: 1px solid #d4af37 !important;
+    color: #d4af37 !important;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.25) !important;
+}
+
+/* Lobby – Originalen Farbverlauf entfernen */
+[data-slot="card"] div.rounded-full.brand-gradient-border::before,
+[data-slot="card"] div.rounded-full.brand-gradient-border::after {
+    display: none !important;
+}
+/* Spieler hinzufügen – Suchfeld */
+[role="dialog"] input[data-slot="input"] {
+    background: #161616 !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+    caret-color: #d4af37 !important;
+    box-shadow: none !important;
+}
+
+/* Suchfeld – Platzhalter */
+[role="dialog"] input[data-slot="input"]::placeholder {
+    color: #999999 !important;
+}
+
+/* Suchfeld – Goldener Fokus */
+[role="dialog"] input[data-slot="input"]:focus {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.30) !important;
+    outline: none !important;
+}
+/* Dialogfenster – Goldene Abschnittsüberschriften */
+[role="dialog"] h2.font-display.text-foreground {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Dialogfenster – Goldene Avatar-Rahmen */
+[role="dialog"] div.rounded-full.border-2:has(> span[data-slot="avatar"]) {
+    border-color: #806b30 !important;
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.20) !important;
+}
+/* Lobby – Goldene Avatar-Rahmen */
+[data-slot="card"] div.rounded-full.border-2:has(> span[data-slot="avatar"]) {
+    border-color: #806b30 !important;
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.20) !important;
 }
