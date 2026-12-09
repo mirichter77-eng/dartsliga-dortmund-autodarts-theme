@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.10
+   Version 1.12
    ========================================= */
 
 /* Gesamthintergrund */
@@ -843,4 +843,288 @@ ul.flex.flex-col.gap-2 > li > button.bg-black-85 span.truncate.font-display.text
 [data-slot="card"] div.rounded-full.border-2:has(> span[data-slot="avatar"]) {
     border-color: #806b30 !important;
     box-shadow: 0 0 6px rgba(212, 175, 55, 0.20) !important;
+}
+/* Lobby – Einstellungen und Öffentlich machen */
+[data-slot="card"] .flex.gap-2 > button[data-slot="button"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Lobby – Goldener Hover-Effekt */
+[data-slot="card"] .flex.gap-2 > button[data-slot="button"]:not(:disabled):hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}
+/* Spieloberfläche – Goldener Kamerabutton */
+button:has(> svg[data-icon="camera"]) {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #d4af37 !important;
+}
+
+/* Kamerabutton – Hover-Effekt */
+button:has(> svg[data-icon="camera"]):hover:not(:disabled) {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}
+/* Spieloberfläche – Goldene Aufnahme-Anzeige */
+div.flex.flex-1.items-stretch.overflow-hidden.rounded-2xl.bg-surface-surface {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.20) !important;
+}
+/* Spieloberfläche – Goldene Spielparameter */
+header div.rounded-full.font-heading[class~="bg-black-20/20"] {
+    background: rgba(15, 15, 15, 0.90) !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+/* Spieloberfläche – Goldene Spielparameter breite Ansicht */
+main div.rounded-full.font-heading[class~="bg-black-20/20"] {
+    background: rgba(15, 15, 15, 0.90) !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+/* Spieloberfläche – Inaktives Spielerfeld */
+main div.isolate.overflow-clip.bg-black-80:not(.bg-raspberry-slush-diagonal) {
+    box-shadow: inset 0 0 0 1px #806b30 !important;
+}
+/* ========================================
+   v1.12 - Golden Tournaments
+   ======================================== */
+
+/* Turnierkarten */
+div[data-slot="card"][role="button"].bg-card {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Turnierkarten Hover */
+div[data-slot="card"][role="button"].bg-card:hover {
+    background: rgba(35, 28, 12, 0.85) !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35) !important;
+}
+/* Goldene Turniernamen */
+div[data-slot="card"][role="button"].bg-card h3.text-foreground {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Schwarz-goldene Turnierparameter */
+div[data-slot="card"].bg-card span.rounded-full.bg-mono-white\/8.text-foreground {
+    background: rgba(8, 8, 8, 0.85) !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+}
+/* Goldene Turnierabschnittsüberschriften */
+section.flex.flex-col.gap-2 h2.font-display.text-2xl.text-foreground {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Turnier erstellen - Black & Gold */
+span[data-slot="popover-trigger"] > button.bg-blue-60:not(:disabled) {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Turnier erstellen - Hover */
+span[data-slot="popover-trigger"] > button.bg-blue-60:not(:disabled):hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35) !important;
+}
+/* Turnierfilter - Black & Gold */
+div.flex.justify-end button.border-outline-high[aria-haspopup="dialog"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+/* Turnierfilter - Hover und geöffnet */
+div.flex.justify-end button.border-outline-high[aria-haspopup="dialog"]:hover,
+div.flex.justify-end button.border-outline-high[aria-haspopup="dialog"][aria-expanded="true"] {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35) !important;
+}
+/* Turnierfilter - geöffneter Zustand */
+div.flex.justify-end button.border-outline-high[data-open] {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    border-color: #d4af37 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35) !important;
+}
+/* Turnierfilter - geöffneter Zustand */
+button[data-slot="button"].border-outline-high[data-open] {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35) !important;
+}
+/* Turnierfilter - Menücontainer */
+div[role="dialog"].rounded-xl.bg-black-70 {
+    background: rgba(8, 8, 8, 0.90) !important;
+    border: 1px solid #d4af37 !important;
+    outline-color: #d4af37 !important;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25) !important;
+}
+/* Goldene Filterschalter - eingeschaltet */
+div[role="dialog"].bg-black-70 [data-slot="switch"][aria-checked="true"] {
+    background: linear-gradient(135deg, #806b30, #d4af37) !important;
+    border-color: #d4af37 !important;
+}
+/* Turnierdetails - Karten */
+div[data-slot="card"].bg-card:not([role="button"]) {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #d4af37 !important;
+}
+
+/* Turnierdetails - goldene Kartenüberschriften */
+div[data-slot="card"].bg-card h2.font-display.text-2xl.text-foreground {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Goldener Turniertitel */
+h2[data-slot="page-title"].truncate {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Turnierdetails - goldene Trennlinien */
+div[data-slot="card"].bg-card .divide-y.divide-border > * {
+    border-color: #806b30 !important;
+}
+/* Laufende Turniere - Live-Anzeige */
+div[data-slot="card"].bg-card div.rounded-full.bg-surface-surface.border-blue-60 {
+    background: rgba(8, 8, 8, 0.85) !important;
+    border-color: #d4af37 !important;
+}
+
+/* Turniere - Status und Zeitangabe */
+div[data-slot="card"].bg-card div.inline-flex.bg-black-70.rounded-full {
+    background: rgba(8, 8, 8, 0.75) !important;
+}
+/* Turniere - Teilnehmeranzahl */
+div[data-slot="card"].bg-card span.rounded-3xl.bg-black-70.text-muted-foreground {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #806b30 !important;
+}
+/* Beendete Turniere - Statusanzeige */
+div[data-slot="card"].bg-card div.rounded-full.bg-surface-surface.border-mono-white {
+    background: rgba(8, 8, 8, 0.85) !important;
+    border-color: #d4af37 !important;
+}
+/* Turnierstatistiken - Button */
+button[aria-label="Turnierstatistiken ansehen"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #d4af37 !important;
+}
+
+/* Statistik-Symbol */
+button[aria-label="Turnierstatistiken ansehen"] svg {
+    color: #d4af37 !important;
+}
+
+/* Statistik-Button - Hover */
+button[aria-label="Turnierstatistiken ansehen"]:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35) !important;
+}
+/* Turnierbaum - Matchkarten */
+.bracket-card-body {
+    background: rgba(8, 8, 8, 0.80) !important;
+    border: 1px solid #806b30 !important;
+}
+
+/* Turnierbaum - Matchkarten Hover */
+.bracket-card-body:hover {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25) !important;
+}
+/* Turnierbaum - Rundenüberschriften */
+button.mb-3.bg-transparent.font-display.text-mono-white.uppercase {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+}
+/* Turnierbaum - Statistik-Button */
+.bracket-card a.bracket-card-slideout {
+    background: rgba(8, 8, 8, 0.85) !important;
+    color: #d4af37 !important;
+}
+
+/* Turnierbaum - Statistik-Symbol */
+.bracket-card-slideout svg[data-icon="chart-simple"] {
+    color: #d4af37 !important;
+}
+
+/* Turnierbaum - Statistik-Button Hover */
+.bracket-card a.bracket-card-slideout:hover {
+    background: #302510 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}
+/* Turnierbaum - Gemeinsamer Kartenrahmen */
+.bracket-card {
+    border: 1px solid #806b30 !important;
+    border-radius: 10px !important;
+}
+
+/* Inneren Kartenrahmen entfernen */
+.bracket-card-body {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Gemeinsamer Hover-Effekt */
+.bracket-card:hover {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25) !important;
+}
+/* Turnierbaum - Statistik-Button integrieren */
+.bracket-card .bracket-card-slideout {
+    border: 1px solid #806b30 !important;
+    border-left: none !important;
+    border-radius: 0 10px 10px 0 !important;
+    background: rgba(8, 8, 8, 0.75) !important;
+}
+
+.bracket-card:hover .bracket-card-slideout {
+    border-color: #d4af37 !important;
+}
+/* Turnierbaum - Goldene Verbindungslinien */
+div.flex.shrink-0.flex-col > svg.shrink-0 > g > path[stroke="rgba(255,255,255,0.10)"] {
+    stroke: #806b30 !important;
+    stroke-width: 1.5 !important;
+}/* Turnier-Rangliste - Hintergrund und Rahmen */
+div[role="table"][aria-label="Turnier-Rangliste"] {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #806b30 !important;
+    border-radius: 12px !important;
+}
+
+/* Fixierte Tabellenbereiche */
+div[aria-label="Turnier-Rangliste"] .sticky.bg-card {
+    background: rgba(8, 8, 8, 0.90) !important;
+}
+/* Turnier-Rangliste - Goldene Spaltenüberschriften */
+div[aria-label="Turnier-Rangliste"] .sticky.top-0 [role="row"] {
+    color: #d4af37 !important;
+}
+
+/* Turnier-Rangliste - Horizontale Trennlinien */
+div[aria-label="Turnier-Rangliste"] [role="row"] {
+    border-color: #806b30 !important;
+}
+/* Turnier-Rangliste - Goldene Platzierungen */
+[role="table"][aria-label="Turnier-Rangliste"] [role="cell"].w-13 {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+    font-weight: 700 !important;
+}
+/* Turnier erstellen - Goldene Feldüberschriften */
+[role="dialog"] [data-slot="field-label"] {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
 }
