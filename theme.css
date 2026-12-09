@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.12
+   Version 1.13
    ========================================= */
 
 /* Gesamthintergrund */
@@ -1127,4 +1127,270 @@ div[aria-label="Turnier-Rangliste"] [role="row"] {
 [role="dialog"] [data-slot="field-label"] {
     color: #d4af37 !important;
     -webkit-text-fill-color: #d4af37 !important;
+}
+/* Statistik - Transparente Karten */
+section.flex.flex-col div.rounded-2xl.bg-card {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #806b30 !important;
+}
+/* Statistik - Goldene Kennzahlen-Linien */
+section.flex.flex-col .bg-card div.border-l-\[3px\] {
+    border-left-color: #d4af37 !important;
+}
+/* Goldenes Average-Diagramm */
+div.w-12\.5.max-w-12\.5.rounded-md[style*="--color-special-pale-blue"] {
+    background: linear-gradient(160deg, #f5df8b, #b8860b) !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.25) !important;
+}
+/* Golden Statistics – Checkout-Kreisdiagramm */
+
+svg circle[stroke^="url(#donut-grad-"] {
+    stroke: #d4af37 !important;
+}
+
+svg circle[stroke="#1e293b"] {
+    stroke: #303030 !important;
+}
+/* Golden Statistics – Horizontale Leistungsbalken */
+
+div.h-full.rounded-full[style*="--background-image-brand-blue-horizontal"] {
+    background: linear-gradient(90deg, #80601a, #d4af37, #f5e29a) !important;
+}
+
+/* Dunkler Hintergrund der Leistungsbalken */
+
+div.relative.h-3.w-full.rounded-full[style*="rgb(30, 41, 59)"] {
+    background: #303030 !important;
+}
+/* Golden Statistics – Filter-Schaltflächen */
+
+button.border-outline-high[aria-haspopup="dialog"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+button.border-outline-high[aria-haspopup="dialog"]:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    border-color: #f5e29a !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3) !important;
+}
+/* Golden Statistics – Erweiterter Filter */
+
+div.flex.items-center.justify-between.pb-2 button.border-outline-high {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+div.flex.items-center.justify-between.pb-2 button.border-outline-high:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    border-color: #f5e29a !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3) !important;
+}
+/* Golden Statistics – Spielmodus-Auswahl */
+
+/* Inaktive Spielmodi */
+div.flex.gap-2.overflow-x-auto.pb-1 > button.rounded-full {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+}
+
+/* Hover-Effekt */
+div.flex.gap-2.overflow-x-auto.pb-1 > button.rounded-full:hover {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Aktiver Spielmodus */
+div.flex.gap-2.overflow-x-auto.pb-1 > button.rounded-full.bg-mono-white {
+    background: linear-gradient(135deg, #80601a, #d4af37, #f5e29a) !important;
+    border-color: #d4af37 !important;
+    color: #101010 !important;
+}
+/* Golden Statistics - Aktivitätsdiagramm */
+
+.recharts-surface stop[stop-color="var(--color-chart-activity-to)"] {
+    stop-color: #f5df85 !important;
+}
+
+.recharts-surface stop[stop-color="var(--color-chart-activity-from)"] {
+    stop-color: #806b30 !important;
+}
+/* Golden Statistics - Scoring-Aufschlüsselung */
+
+.recharts-surface stop[stop-color="var(--color-chart-scoring-from)"] {
+    stop-color: #806b30 !important;
+}
+
+.recharts-surface stop[stop-color="var(--color-chart-scoring-to)"] {
+    stop-color: #f5df85 !important;
+}
+/* Golden Statistics - Aktivitätsübersicht */
+
+dl.flex.flex-col.gap-3.rounded-2xl.bg-card {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #806b30 !important;
+}
+
+dl.flex.flex-col.gap-3.rounded-2xl.bg-card > div.border-b {
+    border-color: rgba(128, 107, 48, 0.5) !important;
+}
+/* Golden Statistics - Durchschnittsdiagramm */
+
+path.recharts-line-curve[name="Durchschnitt"] {
+    stroke: #f5e6a3 !important;
+}
+
+path.recharts-line-curve[name="First 9"] {
+    stroke: #d4af37 !important;
+}
+
+path.recharts-line-curve[name="Until 170"] {
+    stroke: #967020 !important;
+}
+/* Golden Statistics - Diagrammlegende */
+
+.recharts-legend-wrapper .gap-4 > div:nth-child(1) > div.h-2.w-2 {
+    background-color: #f5e6a3 !important;
+}
+
+.recharts-legend-wrapper .gap-4 > div:nth-child(2) > div.h-2.w-2 {
+    background-color: #d4af37 !important;
+}
+
+.recharts-legend-wrapper .gap-4 > div:nth-child(3) > div.h-2.w-2 {
+    background-color: #967020 !important;
+}
+/* Golden Statistics - Diagramm-Schaltflächen */
+
+/* Auswahlgruppe */
+div.inline-flex.w-fit.rounded-full.bg-mono-white\/8 {
+    background: rgba(10, 10, 10, 0.85) !important;
+    border: 1px solid #806b30 !important;
+}
+
+/* Aktive Auswahl */
+div.inline-flex.w-fit.rounded-full > button.bg-mono-white {
+    background: linear-gradient(135deg, #967020, #d4af37, #f5e6a3) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Inaktive Auswahl */
+div.inline-flex.w-fit.rounded-full > button:not(.bg-mono-white) {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Hover-Effekt */
+div.inline-flex.w-fit.rounded-full > button:not(.bg-mono-white):hover {
+    background: rgba(212, 175, 55, 0.15) !important;
+    color: #d4af37 !important;
+}
+/* Golden Statistics - Match History Rows */
+
+div.w-full.border-b.border-mono-white\/8 {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border-bottom-color: rgba(212, 175, 55, 0.20) !important;
+}
+
+div.w-full.border-b.border-mono-white\/8.bg-black-70 {
+    background: rgba(8, 8, 8, 0.55) !important;
+}
+/* Golden Statistics - Match History Container */
+
+div.overflow-hidden.rounded-xl.bg-card-alt:has(> div.w-full.border-b.border-mono-white\/8) {
+    background: transparent !important;
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    box-shadow: none !important;
+}
+
+/* Golden Statistics - Match History Header */
+
+div.overflow-hidden.rounded-xl.bg-card-alt > div.hidden.items-center.border-b {
+    background: rgba(8, 8, 8, 0.85) !important;
+    color: #d4af37 !important;
+    border-bottom-color: #806b30 !important;
+}
+/* Golden Statistics - Match History Filter */
+
+div.flex.items-center.justify-end.gap-4 > button.border-outline-high {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+div.flex.items-center.justify-end.gap-4 > button.border-outline-high:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}
+/* Golden Statistics - Match History Counters */
+
+button.group.border-brand-blue-60.border-l-\[3px\] {
+    border-left-color: #d4af37 !important;
+}
+
+button.group.border-brand-blue-60.border-l-\[3px\]:not(:disabled):hover {
+    border-left-color: #f5e6a3 !important;
+}
+/* Golden Statistics - Match History Stats Buttons */
+
+a[aria-label="Match-Statistiken ansehen"] {
+    background: linear-gradient(135deg, #101010, #302510) !important;
+    border: 1px solid #806b30 !important;
+}
+
+a[aria-label="Match-Statistiken ansehen"] svg {
+    color: #d4af37 !important;
+}
+
+a[aria-label="Match-Statistiken ansehen"]:hover {
+    background: linear-gradient(135deg, #302510, #504018) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.35) !important;
+}
+
+a[aria-label="Match-Statistiken ansehen"]:hover svg {
+    color: #f5e6a3 !important;
+}
+/* Golden Pagination */
+
+/* Transparenter Navigationscontainer */
+div:has(> nav[aria-label="Seitennummerierung"]) {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #806b30 !important;
+}
+
+/* Inaktive Seitenzahlen */
+nav[aria-label="Seitennummerierung"] button {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+/* Aktive Seitenzahl */
+nav[aria-label="Seitennummerierung"] button[aria-current="page"] {
+    background: linear-gradient(135deg, #967020, #f5e29b) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Goldene Navigationspfeile */
+nav[aria-label="Seitennummerierung"] button svg {
+    color: #d4af37 !important;
+}
+
+/* Hover-Effekt */
+nav[aria-label="Seitennummerierung"] button:not(:disabled):not([aria-current="page"]):hover {
+    background: rgba(212, 175, 55, 0.15) !important;
+    color: #d4af37 !important;
+}
+/* Golden Match Footer */
+
+div.flex.flex-wrap.items-center.justify-center.bg-mono-grey-90 {
+    background: rgba(8, 8, 8, 0.75) !important;
+    border: 1px solid #806b30 !important;
+    border-top: none !important;
+    border-radius: 0 0 16px 16px !important;
 }
