@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dartsliga Dortmund - Golden Animations
 // @namespace    dartsliga-dortmund
-// @version      0.6
+// @version      0.7
 // @description  Black & Gold Animation Engine
 // @match        https://play.autodarts.com/*
 // @grant        none
@@ -10,7 +10,7 @@
 
 (function () {
     'use strict';
-
+console.log('[Golden Animations] Version 0.7 geladen');
     const assets = 'https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/';
 
     // Automatische 180er-Erkennung
@@ -29,6 +29,37 @@ if (
     message.topic?.endsWith('.state')
 ) {
     const state = message.data;
+
+ // Golden Match Victory - Ereigniserkennung
+if (
+    state.variant === 'X01' &&
+    state.finished === true &&
+    Number.isInteger(state.winner) &&
+    state.winner >= 0 &&
+    state.players?.[state.winner]
+) {
+const winnerIndex = state.scores.reduce(
+    (best, current, index) =>
+        current.legs > state.scores[best].legs
+            ? index
+            : best,
+    0
+);
+
+const winner = state.players[winnerIndex].name;
+const score = [
+    state.scores[winnerIndex].legs,
+    ...state.scores
+        .filter((_, index) => index !== winnerIndex)
+        .map(player => player.legs)
+].join(' : ');
+
+    if (!playedMatches.has(state.id)) {
+    playedMatches.add(state.id);
+
+    showMatchVictory(winner, score);
+}
+}
 // Golden Leg Victory - Ereigniserkennung
 if (
     state.variant === 'X01' &&
@@ -55,6 +86,7 @@ showLegVictory(
         state.turnBusted === false &&
         state.gameWinner >= 0 &&
         state.gameScores?.[state.gameWinner] === 0 &&
+        state.finished === false &&
         state.turnScore >= 100 &&
         state.turnScore <= 170
     ) {
@@ -1201,7 +1233,300 @@ animation:glvLogo 0.6s ease-out both;
         overlay.remove();
     }, 3500);
 }
+// Golden Match Victory Animation
+const playedMatches = new Set();
 
+function showMatchVictory(player, score) {
+    if (!document.body) return;
+    if (document.getElementById('golden-match-victory')) return;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'golden-match-victory';
+
+    overlay.innerHTML = `
+        <style>
+            @keyframes gmvEntrance {
+                0% { transform: scale(0.1); opacity: 0; }
+                65% { transform: scale(1.08); opacity: 1; }
+                100% { transform: scale(1); opacity: 1; }
+            }
+
+            @keyframes gmvShine {
+                0% { background-position: 200% center; }
+                100% { background-position: -200% center; }
+            }
+
+            @keyframes gmvShockwave {
+                0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+                100% { transform: translate(-50%, -50%) scale(18); opacity: 0; }
+            }
+
+            @keyframes gmvFlash {
+                0%, 100% { opacity: 0; }
+                25% { opacity: 0.85; }
+            }
+
+            @keyframes gmvConfetti {
+                0% {
+                    transform: translateY(-10vh) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(115vh) rotate(900deg);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes gmvFirework {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(var(--fx), var(--fy)) scale(0.2);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes gmvFade {
+                to { opacity: 0; }
+            }
+
+            @keyframes gmvGlow {
+                0%, 100% {
+                    filter: drop-shadow(0 0 15px #d4af37);
+                }
+                50% {
+                    filter: drop-shadow(0 0 40px #ffd700);
+                }
+            }
+
+            #golden-match-victory {
+                position: fixed;
+                inset: 0;
+                z-index: 999999;
+                overflow: hidden;
+                pointer-events: none;
+                background:
+                    linear-gradient(
+                        rgba(0,0,0,0.55),
+                        rgba(0,0,0,0.75)
+                    ),
+                    url('${assets}skyline.png')
+                    center / cover no-repeat;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #golden-match-victory .gmv-content {
+                position: relative;
+                z-index: 5;
+                text-align: center;
+                width: 95%;
+                animation: gmvEntrance 0.9s both;
+            }
+
+            #golden-match-victory .gmv-logo {
+                width: min(20vh, 220px);
+                border-radius: 50%;
+                animation: gmvGlow 2s infinite;
+                margin: 0 auto 15px;
+                display: block;
+            }
+
+            #golden-match-victory .gmv-gold {
+                background: linear-gradient(
+                    110deg,
+                    #8c6215,
+                    #d4af37,
+                    #fff4bd,
+                    #ffd700,
+                    #8c6215
+                );
+                background-size: 250% auto;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                animation: gmvShine 3s linear infinite;
+                font-family: Impact, sans-serif;
+                font-weight: 900;
+                line-height: 1.05;
+            }
+
+            #golden-match-victory .gmv-title {
+                font-size: clamp(36px, 8vw, 150px);
+                letter-spacing: 0.04em;
+            }
+
+            #golden-match-victory .gmv-player {
+                font-size: clamp(24px, 4vw, 75px);
+                color: white;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                text-shadow: 0 0 20px #d4af37;
+                margin-top: 15px;
+            }
+
+            #golden-match-victory .gmv-score {
+                font-size: clamp(70px, 14vw, 240px);
+                margin-top: 10px;
+            }
+
+            #golden-match-victory .gmv-footer {
+                color: #d4af37;
+                font-size: clamp(14px, 2vw, 30px);
+                font-weight: 800;
+                letter-spacing: 0.15em;
+                margin-top: 15px;
+            }
+        </style>
+
+        <div class="gmv-content">
+            <img class="gmv-logo"
+                 src="${assets}logo.jpg">
+
+            <div class="gmv-title gmv-gold">
+                MATCH VICTORY
+            </div>
+
+            <div class="gmv-player"></div>
+
+            <div class="gmv-score gmv-gold"></div>
+
+            <div class="gmv-footer">
+                DARTSLIGA DORTMUND
+            </div>
+        </div>
+    `;
+
+    overlay.querySelector('.gmv-player').textContent = player;
+    overlay.querySelector('.gmv-score').textContent = score;
+
+    document.body.appendChild(overlay);
+
+    // Goldener Lichtblitz
+    const flash = document.createElement('div');
+
+    flash.style.cssText = `
+        position:absolute;
+        inset:0;
+        background:#fff1b0;
+        z-index:10;
+        animation:gmvFlash 0.65s both;
+    `;
+
+    overlay.appendChild(flash);
+
+    // Goldene Schockwellen
+    for (let i = 0; i < 3; i++) {
+        const wave = document.createElement('div');
+
+        wave.style.cssText = `
+            position:absolute;
+            top:50%;
+            left:50%;
+            width:120px;
+            height:120px;
+            border:5px solid #ffd700;
+            border-radius:50%;
+            box-shadow:0 0 35px #d4af37;
+            z-index:3;
+            animation:gmvShockwave
+                1.5s ${i * 0.25}s both;
+        `;
+
+        overlay.appendChild(wave);
+    }
+
+    // Goldener Konfettiregen
+    const colors = [
+        '#d4af37',
+        '#ffd700',
+        '#fff4bd',
+        '#b8860b',
+        '#ffffff'
+    ];
+
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+
+        const color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+        confetti.style.cssText = `
+            position:absolute;
+            top:-30px;
+            left:${Math.random() * 100}%;
+            width:${5 + Math.random() * 7}px;
+            height:${8 + Math.random() * 12}px;
+            background:${color};
+            box-shadow:0 0 6px ${color};
+            z-index:4;
+            animation:gmvConfetti
+                ${2.5 + Math.random() * 2}s
+                ${Math.random() * 1.8}s
+                linear both;
+        `;
+
+        overlay.appendChild(confetti);
+    }
+
+    // Goldenes Feuerwerk
+    function firework(x, y) {
+        if (!overlay.isConnected) return;
+
+        for (let i = 0; i < 36; i++) {
+            const spark = document.createElement('div');
+            const angle = Math.PI * 2 * i / 36;
+            const distance = 80 + Math.random() * 180;
+
+            spark.style.cssText = `
+                position:absolute;
+                left:${x}%;
+                top:${y}%;
+                width:5px;
+                height:5px;
+                border-radius:50%;
+                background:#fff4bd;
+                box-shadow:0 0 12px #ffd700;
+                z-index:3;
+                --fx:${Math.cos(angle) * distance}px;
+                --fy:${Math.sin(angle) * distance}px;
+                animation:gmvFirework 1.3s ease-out both;
+            `;
+
+            overlay.appendChild(spark);
+
+            setTimeout(() => spark.remove(), 1400);
+        }
+    }
+
+    setTimeout(() => firework(18, 30), 500);
+    setTimeout(() => firework(82, 30), 900);
+    setTimeout(() => firework(25, 65), 1500);
+    setTimeout(() => firework(75, 65), 2100);
+    setTimeout(() => firework(15, 25), 2800);
+    setTimeout(() => firework(85, 25), 3500);
+
+    // Animation ausblenden
+    setTimeout(() => {
+        overlay.style.animation = 'gmvFade 0.6s forwards';
+    }, 5400);
+
+    setTimeout(() => {
+        overlay.remove();
+    }, 6000);
+}
+
+// Manueller Match Victory Test - ALT + 6
+document.addEventListener('keydown', function(e) {
+    if (e.altKey && e.code === 'Digit6' && !e.repeat) {
+        showMatchVictory('DERMICHA', '6 : 3');
+    }
+});
 // Manueller Leg Victory Test - ALT + 7
 document.addEventListener('keydown', function(e) {
     if (e.altKey && e.code === 'Digit7' && !e.repeat) {
