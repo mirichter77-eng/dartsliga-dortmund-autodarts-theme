@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dartsliga Dortmund - Golden Animations
 // @namespace    dartsliga-dortmund
-// @version      0.5
+// @version      0.6
 // @description  Black & Gold Animation Engine
 // @match        https://play.autodarts.com/*
 // @grant        none
@@ -29,7 +29,26 @@ if (
     message.topic?.endsWith('.state')
 ) {
     const state = message.data;
+// Golden Leg Victory - Ereigniserkennung
+if (
+    state.variant === 'X01' &&
+    state.gameFinished === true &&
+    state.finished === false &&
+    state.turnBusted === false &&
+    state.gameWinner >= 0 &&
+    state.gameScores?.[state.gameWinner] === 0 &&
+    state.turnScore < 100
+) {
+    const key = `${state.id}-${state.set}-${state.leg}`;
 
+    if (!playedLegs.has(key)) {
+        playedLegs.add(key);
+
+showLegVictory(
+    state.players[state.gameWinner].name
+);
+    }
+}
     if (
         state.variant === 'X01' &&
         state.gameFinished === true &&
@@ -448,6 +467,7 @@ for (let i = 0; i < 100; i++) {
 // ========================================
 
 const playedCheckouts = new Set();
+const playedLegs = new Set();
 
 function showHighfinish(points, player) {
 
@@ -826,7 +846,368 @@ document.addEventListener('keydown', function(e) {
 });
 
 
+// Golden Leg Victory - Animation
+function showLegVictory(player) {
 
+    if (document.getElementById('golden-leg-victory')) return;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'golden-leg-victory';
+
+    overlay.style.cssText = `
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        pointer-events: none;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+            ellipse at center,
+            #624616 0%,
+            #151006 45%,
+            #000 85%
+        );
+        font-family: Arial, sans-serif;
+    `;
+
+    overlay.innerHTML = `
+        <style>
+            @keyframes glvEntrance {
+                from {
+                    opacity: 0;
+                    transform: scale(0.65);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            @keyframes glvLogo {
+                from {
+                    opacity: 0;
+                    transform: translateY(-70px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes glvShine {
+                from { background-position: 200% center; }
+                to { background-position: -200% center; }
+            }
+
+            @keyframes glvPlayer {
+                from {
+                    opacity: 0;
+                    transform: translateY(60px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes glvLaurelLeft {
+                from {
+                    opacity: 0;
+                    transform: rotate(-35deg) scale(0.5);
+                }
+                to {
+                    opacity: 1;
+                    transform: rotate(0) scale(1);
+                }
+            }
+
+            @keyframes glvLaurelRight {
+                from {
+                    opacity: 0;
+                    transform: rotate(35deg) scale(0.5);
+                }
+                to {
+                    opacity: 1;
+                    transform: rotate(0) scale(1);
+                }
+            }
+
+            @keyframes glvSpark {
+                from {
+                    transform: translateY(-30px);
+                    opacity: 0;
+                }
+                20% { opacity: 1; }
+                to {
+                    transform: translateY(110vh);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes glvFade {
+                to { opacity: 0; }
+            }
+
+            .glv-gold {
+            #golden-leg-victory img[src$="logo.jpg"] {
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#golden-leg-victory img[src$="skyline.png"] {
+    opacity: 0.35 !important;
+    mask-image: radial-gradient(
+        ellipse at bottom,
+        black 35%,
+        transparent 85%
+    );
+}
+            line-height: 1.25 !important;
+display: block !important;
+padding: 8px 0 !important;
+                color: #d4af37;
+                background: linear-gradient(
+                    110deg,
+                    #c9a227 10%,
+                    #d4af37 30%,
+                    #fff8cc 48%,
+                    #ffffff 50%,
+                    #d4af37 65%,
+                    #c9a227 90%
+                );
+                background-size: 250% auto;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: glvShine 2.2s linear infinite;
+            }
+        </style>
+
+        <img src="${assets}skyline.png"
+            style="
+                position:absolute;
+                bottom:0;
+                left:0;
+                width:100%;
+                height:45%;
+                object-fit:contain;
+                object-position:bottom;
+                opacity:0.35 !important;
+mask-image:radial-gradient(
+    ellipse at 50% 85%,
+    black 10%,
+    transparent 65%
+) !important;
+            "
+        >
+
+        <div style="
+            position:relative;
+            width:90%;
+            max-width:1100px;
+            text-align:center;
+            z-index:3;
+        ">
+
+            <img src="${assets}logo.jpg"
+                style="
+                   display:block !important;
+position:relative !important;
+left:50% !important;
+margin-left:0 !important;
+translate:-50% 0;
+width:clamp(90px,15vh,170px);
+border-radius:50%;
+filter:drop-shadow(0 0 25px #d4af37);
+animation:glvLogo 0.6s ease-out both;
+                "
+            >
+
+            <div style="
+                position:relative;
+                margin-top:25px;
+                animation:glvEntrance 0.7s ease-out both;
+            ">
+
+                <div id="glv-laurel-left" style="
+                    position:absolute;
+                    left:0;
+                    top:-30px;
+                    width:20%;
+                    animation:glvLaurelLeft 0.9s ease-out both;
+                "></div>
+
+                <div id="glv-laurel-right" style="
+                    position:absolute;
+                    right:0;
+                    top:-30px;
+                    width:20%;
+                    animation:glvLaurelRight 0.9s ease-out both;
+                "></div>
+
+                <div class="glv-gold" style="
+                    font-size:clamp(42px,8vw,130px);
+                    font-weight:1000;
+                    letter-spacing:4px;
+                    filter:drop-shadow(0 0 18px #b8860b);
+                    white-space:nowrap;
+                ">
+                    GAME SHOT
+                </div>
+
+                <div style="
+                    color:#f5d77a;
+                    font-size:clamp(20px,3vw,48px);
+                    font-weight:900;
+                    letter-spacing:10px;
+                    margin-top:12px;
+                ">
+                    LEG WON
+                </div>
+
+                <div style="
+                    width:50%;
+                    height:2px;
+                    margin:25px auto;
+                    background:linear-gradient(
+                        90deg,
+                        transparent,
+                        #d4af37,
+                        #fff4bb,
+                        #d4af37,
+                        transparent
+                    );
+                "></div>
+
+                <div id="glv-player"
+                    class="glv-gold"
+                    style="
+                        font-size:clamp(24px,4vw,65px);
+                        font-weight:900;
+                        letter-spacing:5px;
+                        text-transform:uppercase;
+                        animation:
+                            glvPlayer 0.8s 0.4s both,
+                            glvShine 2.2s linear infinite;
+                    "
+                ></div>
+
+            </div>
+        </div>
+    `;
+
+    overlay.querySelector('#glv-player').textContent = player;
+
+    // Goldene Lorbeerzweige
+    function createLaurel(mirror) {
+
+        let leaves = '';
+
+        for (let i = 0; i < 10; i++) {
+
+            const x = 25 + Math.pow(i / 9, 2) * 65;
+            const y = 25 + i * 18;
+
+            leaves += `
+                <g transform="
+                    translate(${x} ${y})
+                    rotate(${-25 - i * 4})
+                ">
+                    <ellipse
+                        cx="-9" cy="-7"
+                        rx="6" ry="15"
+                        transform="rotate(-35)"
+                        fill="#d4af37"
+                        stroke="#fff0ad"
+                        stroke-width="0.6"
+                    />
+                    <ellipse
+                        cx="10" cy="-7"
+                        rx="6" ry="15"
+                        transform="rotate(35)"
+                        fill="#b8860b"
+                        stroke="#f5d77a"
+                        stroke-width="0.6"
+                    />
+                </g>
+            `;
+        }
+
+        return `
+            <svg viewBox="0 0 130 230"
+                xmlns="http://www.w3.org/2000/svg"
+                style="
+                    width:100%;
+                    filter:drop-shadow(0 0 8px #b8860b);
+                "
+            >
+                <g transform="${mirror
+                    ? 'translate(130 0) scale(-1 1)'
+                    : 'translate(0 0)'}">
+
+                    <path
+                        d="M105 220 Q5 155 25 15"
+                        fill="none"
+                        stroke="#d4af37"
+                        stroke-width="3"
+                    />
+
+                    ${leaves}
+
+                </g>
+            </svg>
+        `;
+    }
+
+    overlay.querySelector('#glv-laurel-left')
+        .innerHTML = createLaurel(false);
+
+    overlay.querySelector('#glv-laurel-right')
+        .innerHTML = createLaurel(true);
+
+    // Goldener Funkenregen
+    for (let i = 0; i < 65; i++) {
+
+        const spark = document.createElement('div');
+        const size = 2 + Math.random() * 4;
+
+        spark.style.cssText = `
+            position:absolute;
+            top:-20px;
+            left:${Math.random() * 100}%;
+            width:${size}px;
+            height:${size}px;
+            border-radius:50%;
+            background:#ffd76a;
+            box-shadow:0 0 10px #d4af37;
+            z-index:2;
+            animation:glvSpark
+                ${1.8 + Math.random() * 1.7}s
+                ${Math.random() * 1.2}s
+                linear both;
+        `;
+
+        overlay.appendChild(spark);
+    }
+
+    document.body.appendChild(overlay);
+
+    setTimeout(() => {
+        overlay.style.animation = 'glvFade 0.5s forwards';
+    }, 3000);
+
+    setTimeout(() => {
+        overlay.remove();
+    }, 3500);
+}
+
+// Manueller Leg Victory Test - ALT + 7
+document.addEventListener('keydown', function(e) {
+    if (e.altKey && e.code === 'Digit7' && !e.repeat) {
+        showLegVictory('dermicha');
+    }
+});
     // Manueller Animationstest
     document.addEventListener('keydown', function (e) {
         if (e.altKey && e.code === 'Digit8' && !e.repeat) {
