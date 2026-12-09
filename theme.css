@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.13
+   Version 1.14
    ========================================= */
 
 /* Gesamthintergrund */
@@ -1393,4 +1393,47 @@ div.flex.flex-wrap.items-center.justify-center.bg-mono-grey-90 {
     border: 1px solid #806b30 !important;
     border-top: none !important;
     border-radius: 0 0 16px 16px !important;
+
+}/* GOLDEN CHECKOUT SUGGESTIONS */
+
+.text-checkout-setup,
+.text-checkout-setup span {
+    color: #d4af37 !important;
+}
+
+/* GOLDEN REPLAY BUTTON */
+
+.bg-midnight-diagonal {
+    background: rgba(10, 10, 10, 0.95) !important;
+    border-top: 1px solid #806b30 !important;
+}
+
+.bg-midnight-diagonal button.bg-blue-60 {
+    background: linear-gradient(
+        135deg,
+        #171717,
+        #302719
+    ) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+.bg-midnight-diagonal button.bg-blue-60:hover {
+    background: linear-gradient(
+        135deg,
+        #b8860b,
+        #f5d77a
+    ) !important;
+    color: #000000 !important;
+}
+/* GOLDEN STATISTICS PANEL */
+
+.bg-card.rounded-2xl.divide-y.divide-border {
+    background: rgba(10, 10, 10, 0.75) !important;
+    border: 1px solid #806b30 !important;
+    border-radius: 16px !important;
+}
+
+.bg-card.rounded-2xl.divide-y.divide-border > div {
+    border-color: rgba(212, 175, 55, 0.15) !important;
 }
