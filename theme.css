@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.14
+   Version 1.15
    ========================================= */
 
 /* Gesamthintergrund */
@@ -1436,4 +1436,27 @@ div.flex.flex-wrap.items-center.justify-center.bg-mono-grey-90 {
 
 .bg-card.rounded-2xl.divide-y.divide-border > div {
     border-color: rgba(212, 175, 55, 0.15) !important;
+}
+/* ========================================
+   GOLDEN PARTY GAMES
+   ======================================== */
+
+/* Mini Golf */
+img[alt="Mini Golf"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/mini-golf.webp") !important;
+}
+/* Vault Cracker */
+img[alt="Vault Cracker"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/vault-cracker.webp") !important;
+}
+
+/* Battleship Darts */
+img[alt="Battleship Darts"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/battleship-darts.webp") !important;
+}
+/* Golden Party Games Container */
+div.rounded-xl.bg-black-80:has(> section img[alt="Mini Golf"]) {
+    background: rgba(0, 0, 0, 0.55) !important;
+    border: 1px solid rgba(212, 175, 55, 0.65) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.12) !important;
 }
