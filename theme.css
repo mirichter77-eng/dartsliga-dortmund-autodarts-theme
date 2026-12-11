@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.15
+   Version 1.16
    ========================================= */
 
 /* Gesamthintergrund */
@@ -1459,4 +1459,307 @@ div.rounded-xl.bg-black-80:has(> section img[alt="Mini Golf"]) {
     background: rgba(0, 0, 0, 0.55) !important;
     border: 1px solid rgba(212, 175, 55, 0.65) !important;
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.12) !important;
+}
+/* =========================================
+   GOLDEN PARTY GAMES - DIALOGBILDER
+   ========================================= */
+
+[data-slot="dialog-content"] img[src*="/mini-golf/"][src$="/cover.jpg"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/mini-golf.webp") !important;
+}
+
+[data-slot="dialog-content"] img[src*="/vault-cracker/"][src$="/cover.jpg"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/vault-cracker.webp") !important;
+}
+
+[data-slot="dialog-content"] img[src*="/battleship-darts/"][src$="/cover.jpg"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/battleship-darts.webp") !important;
+}
+/* =========================================
+   GOLDEN PARTY GAMES - DIALOGFENSTER
+   ========================================= */
+
+[data-slot="dialog-content"] {
+    background: linear-gradient(
+        145deg,
+        #18140c 0%,
+        #090909 50%,
+        #141008 100%
+    ) !important;
+
+    border: 1px solid #806b30 !important;
+
+    box-shadow:
+        0 0 25px rgba(212, 175, 55, 0.15),
+        0 20px 60px rgba(0, 0, 0, 0.85)
+        !important;
+}
+/* =========================================
+   GOLDEN LEVELS BANNER
+   ========================================= */
+
+a[aria-label="Levels"][href="/levels"] {
+    background: linear-gradient(
+        110deg,
+        #090909 0%,
+        #30240e 50%,
+        #090909 100%
+    ) !important;
+
+    border: 1px solid #806b30 !important;
+
+    box-shadow:
+        inset 0 0 20px rgba(212, 175, 55, 0.08),
+        0 0 12px rgba(212, 175, 55, 0.15)
+        !important;
+}
+
+a[aria-label="Levels"][href="/levels"] span {
+    color: #d4af37 !important;
+}
+
+a[aria-label="Levels"][href="/levels"]:hover {
+    border-color: #d4af37 !important;
+
+    box-shadow:
+        0 0 18px rgba(212, 175, 55, 0.35)
+        !important;
+}
+/* Golden Levels Logo */
+
+a[aria-label="Levels"] > svg use {
+    fill: #d4af37 !important;
+}
+/* Golden Levels Buttons */
+
+[data-slot="page"] .mx-auto.flex.w-full.gap-2 > button {
+    background: linear-gradient(135deg, #302512, #0b0b0b) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+[data-slot="page"] .mx-auto.flex.w-full.gap-2 > button:hover {
+    background: #d4af37 !important;
+    color: #000000 !important;
+    box-shadow: 0 0 12px rgba(212,175,55,0.5) !important;
+}
+/* Golden Levels Profile Card */
+
+[data-slot="page"] div[class~="@container/card"].relative.isolate.overflow-hidden.rounded-xl {
+    background: linear-gradient(
+        135deg,
+        rgba(35, 27, 12, 0.85),
+        rgba(0, 0, 0, 0.75)
+    ) !important;
+    border: 1px solid #d4af37 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.15) !important;
+}
+/* Golden Levels – Profilkarten-Hintergrund */
+
+[data-slot="page"] div[class*="@container/card"].relative.isolate.overflow-hidden.rounded-xl
+> div.pointer-events-none.relative.rounded-xl {
+    background: linear-gradient(
+        135deg,
+        rgba(35, 27, 12, 0.85),
+        rgba(0, 0, 0, 0.75)
+    ) !important;
+
+    border-color: transparent !important;
+}
+/* Golden Levels – Rangliste */
+
+[data-slot="page"] section[aria-labelledby^="band-"] ol > li {
+    background: rgba(0, 0, 0, 0.45) !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+    box-shadow: none !important;
+}
+
+/* Goldener Hover-Effekt */
+
+[data-slot="page"] section[aria-labelledby^="band-"] ol > li:hover {
+    background: rgba(212, 175, 55, 0.12) !important;
+}
+/* Golden Levels – Ranglisten-Transparenz */
+
+[data-slot="page"] section[aria-labelledby^="band-"],
+[data-slot="page"] section[aria-labelledby^="band-"] > ol {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+[data-slot="page"] section[aria-labelledby^="band-"] ol > li {
+    background: rgba(0, 0, 0, 0.15) !important;
+}
+/* Golden Levels – Äußere Ranglistenkarte */
+
+[data-slot="page"] [data-slot="card"]:has(section[aria-labelledby^="band-"]) {
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid #d4af37 !important;
+}
+
+[data-slot="page"] [data-slot="card-content"]:has(section[aria-labelledby^="band-"]) {
+    background: transparent !important;
+}
+/* Golden Levels – Rangliste Außencontainer */
+[data-slot="page"] aside.sticky.bg-black-80 {
+    background: transparent !important;
+}
+/* Golden Levels – Desktop Hilfe-Button */
+[data-slot="page"] button.border-outline-high.hidden {
+    background: linear-gradient(135deg, #302512, #0b0b0b) !important;
+    border: 1px solid #d4af37 !important;
+    color: #ffffff !important;
+}
+
+[data-slot="page"] button.border-outline-high.hidden:hover {
+    background: rgba(212, 175, 55, 0.2) !important;
+    border-color: #ffd700 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.35) !important;
+}
+/* Golden Levels – Hilfe-Banner */
+[role="dialog"] img.absolute.inset-0.size-full.object-cover[src^="data:image/webp"] {
+    display: none !important;
+}
+
+[role="dialog"] div.relative.overflow-hidden:has(> img[src^="data:image/webp"].object-cover) {
+    background: linear-gradient(135deg, #080808, #594317, #151008) !important;
+    border: 1px solid #d4af37 !important;
+    box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.15) !important;
+}
+/* Golden Levels – Saisonanzeige */
+[role="dialog"] span.absolute.rounded-full[class*="linear-gradient"] {
+    background: linear-gradient(135deg, #ffe8a0, #d4af37, #a67c00) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4) !important;
+}
+
+/* Golden Levels – Hilfe-Schriftzug */
+[role="dialog"] span.self-start.bg-clip-text.uppercase {
+    background: linear-gradient(135deg, #fff2b0, #d4af37, #a67c00) !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+}
+/* Golden Levels – XP-Schriftzüge */
+
+[role="dialog"] span.font-xp.bg-clip-text {
+    background: linear-gradient(
+        180deg,
+        #fff2b0,
+        #d4af37,
+        #a67c00
+    ) !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+}
+/* Golden Levels – Spielmodus-Auswahl */
+
+/* Inaktive Buttons */
+[role="dialog"] button.rounded-full[class~="bg-mono-white/10"] {
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid #806b30 !important;
+    color: #ffffff !important;
+}
+
+/* Aktiver Button */
+[role="dialog"] button.rounded-full.bg-mono-white {
+    background: linear-gradient(
+        135deg, #fff2b0, #d4af37, #a67c00
+    ) !important;
+    border: 1px solid #d4af37 !important;
+    color: #000000 !important;
+}
+
+/* Hover-Effekt */
+[role="dialog"] button.rounded-full[class~="bg-mono-white/10"]:hover {
+    background: rgba(212, 175, 55, 0.2) !important;
+    border-color: #d4af37 !important;
+    color: #d4af37 !important;
+}
+/* Golden Levels – Streak-Fußzeilen */
+
+[data-slot="page"] [data-slot="card-footer"].bg-black-85,
+[role="dialog"] [data-slot="card-footer"].bg-black-85 {
+    background: transparent !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.35) !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+/* Golden Levels – Inaktive Streak-Kreise */
+
+[data-slot="page"] div.rounded-full.border-dashed.bg-black-70,
+[role="dialog"] div.rounded-full.border-dashed.bg-black-70 {
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid rgba(212, 175, 55, 0.55) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+/* Golden Levels – Aktive Streak-Kreise */
+
+[data-slot="page"] div.rounded-full.border-2.bg-black-70,
+[role="dialog"] div.rounded-full.border-2.bg-black-70 {
+    background: rgba(25, 20, 8, 0.85) !important;
+    border-color: #d4af37 !important;
+    filter: drop-shadow(0 0 6px #d4af37) !important;
+    box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.25) !important;
+    color: #ffffff !important;
+}
+/* Golden Levels - Leistungsindikatoren */
+[data-slot="page"] [data-slot="card"] div[style*="border-color: var(--color-green-40)"] {
+    border-color: #d4af37 !important;
+}
+/* Golden Levels - Kalenderfelder */
+[data-slot="page"] button.aspect-square.rounded-sm.bg-black-70 {
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+}
+/* Golden Levels - Turniercontainer */
+[data-slot="page"] div.rounded-xl.bg-black-80.p-6 {
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid #d4af37 !important;
+    box-shadow: none !important;
+}
+/* Golden Levels - Spielmodus-Karten */
+[data-slot="page"] button.rounded-xl.bg-black-85 {
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid rgba(212, 175, 55, 0.55) !important;
+    box-shadow: none !important;
+}
+
+/* Hover-Effekt */
+[data-slot="page"] button.rounded-xl.bg-black-85:hover {
+    background: rgba(212, 175, 55, 0.15) !important;
+    border-color: #d4af37 !important;
+}
+/* Golden Levels - Spielmodus-Zahlen */
+[data-slot="page"] button.rounded-xl.bg-black-85 span.font-number {
+    background: linear-gradient(135deg, #fff2b0, #d4af37, #a67c00) !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+}
+/* Golden Levels - Cricket Logo */
+[data-slot="page"] button.rounded-xl.bg-black-85 img[alt="Cricket"] {
+    filter: brightness(0) saturate(100%) invert(76%) sepia(65%) saturate(550%) hue-rotate(359deg) brightness(95%) contrast(90%) !important;
+}
+/* Golden Levels – Aktivitätslegende */
+
+[data-slot="card-action"] span.size-2\.5.bg-black-70 {
+    background: #594719 !important;
+}
+
+[data-slot="card-action"] span.size-2\.5.bg-green-70 {
+    background: #967326 !important;
+}
+
+[data-slot="card-action"] span.size-2\.5.bg-green-50 {
+    background: #d4af37 !important;
+}
+
+[data-slot="card-action"] span.size-2\.5.bg-green-30 {
+    background: #ffe69a !important;
 }
