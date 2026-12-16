@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dartsliga Dortmund - Golden Player Avatars
 // @namespace    dartsliga-dortmund
-// @version      1.1
+// @version      1.2
 // @description  Custom Black & Gold Player Avatars
 // @match        https://play.autodarts.com/*
 // @grant        none
@@ -34,7 +34,7 @@
 
             if (!Object.hasOwn(avatars, name)) return;
 
-            const avatar = el.parentElement?.parentElement?.querySelector('img');
+            const avatar = el.parentElement?.parentElement?.parentElement?.parentElement?.querySelector('img');
 
             if (!avatar) return;
 
