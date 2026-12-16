@@ -12,7 +12,74 @@
 (function () {
     'use strict';
 
-    const soundPath = 'http://127.0.0.1:8765/';
+const basePath = 'http://127.0.0.1:8765/';
+
+const soundPacks = {
+    RussBray: {
+        name: 'Russ Bray',
+        folder: 'RussBray',
+        scoreExtension: 'wav',
+        checkoutExtension: 'wav'
+    },
+    DartCounter: {
+        name: 'DartCounter',
+        folder: 'DartCounter',
+        scoreExtension: 'mp3',
+        checkoutExtension: 'mp3'
+    }
+};
+
+let activePack = localStorage.getItem('goldenCallerPack');
+
+if (!Object.hasOwn(soundPacks, activePack)) {
+    activePack = 'RussBray';
+}
+
+    function getSoundFile(type, value) {
+
+    const pack = soundPacks[activePack];
+
+    if (activePack === 'DartCounter') {
+        switch (type) {
+            case 'score':
+                return 'caller/' + value + '.mp3';
+
+            case 'checkout':
+                return 'yourequire/' + value + '.mp3';
+
+            case 'leg':
+                return 'gameshot/legs/' + value + '.mp3';
+
+            case 'match':
+                return 'texts/gameshotandthematch.mp3';
+
+            case 'gameon':
+                return 'texts/gameon.mp3';
+
+            case 'welcome':
+                return 'john/welcome_friendly_match.mp3';
+        }
+    }
+
+    switch (type) {
+        case 'score':
+            return value + '.' + pack.scoreExtension;
+
+        case 'checkout':
+            return 'yr_' + value + '.' + pack.checkoutExtension;
+
+        case 'leg':
+            return 'gameshot.mp3';
+
+        case 'match':
+    return 'matchon.mp3';
+
+case 'gameon':
+    return 'gameon.wav';
+    }
+
+    return null;
+}
 
 
 // Golden Caller – Audio-Warteschlange
@@ -20,7 +87,10 @@ const audioQueue = [];
 let isPlaying = false;
 
 function playSound(file) {
-    audioQueue.push(file);
+    if (!file) return;
+
+const soundPath = basePath + soundPacks[activePack].folder + '/';
+audioQueue.push(soundPath + file);
     playNextSound();
 }
 
@@ -32,8 +102,7 @@ function playNextSound() {
     isPlaying = true;
 
     const file = audioQueue.shift();
-    const audio = new Audio(soundPath + file);
-
+const audio = new Audio(file);
     function finishSound() {
         audio.onended = null;
         audio.onerror = null;
@@ -69,6 +138,29 @@ window.WebSocket = class extends OriginalWebSocket {
             try {
                 const message = JSON.parse(event.data);
 
+                // Golden Caller – Neues Leg
+if (
+    message.channel === 'autodarts.matches' &&
+    message.data?.event === 'game_on' &&
+    message.data?.body?.leg > 1
+) {
+    console.log('[Golden Caller] Game On - Leg:',
+                message.data.body.leg);
+
+    playSound(getSoundFile('gameon'));
+}
+
+                // Golden Caller – Game On
+if (
+    message.channel === 'autodarts.lobbies' &&
+    message.data?.event === 'start'
+) {
+    console.log('[Golden Caller] Game On');
+    playSound(getSoundFile('gameon'));
+}
+
+
+
 // You Require Ansage
 if (
     message.channel === 'autodarts.matches' &&
@@ -84,7 +176,7 @@ if (
         score <= 170
     ) {
         console.log('[Golden Caller] You Require:', score);
-        playSound('yr_' + score + '.wav');
+        playSound(getSoundFile('checkout', score));
     }
 }
 
@@ -98,10 +190,10 @@ if (
 
     if (type === 'match') {
         console.log('[Golden Caller] Match gewonnen');
-        playSound('matchon.mp3');
+        playSound(getSoundFile('match'));
     } else {
         console.log('[Golden Caller] Game Shot');
-        playSound('gameshot.mp3');
+        playSound(getSoundFile('leg', message.data?.body?.number));
     }
 }
 
@@ -117,7 +209,7 @@ if (
                         points <= 180
                     ) {
                         console.log('[Golden Caller] Punkte:', points);
-                        playSound(points + '.wav');
+                        playSound(getSoundFile('score', points));
                     }
                 }
             } catch (error) {
@@ -136,10 +228,108 @@ if (
         if (event.code === 'F8') {
             event.preventDefault();
             console.log('[Golden Caller] Testtaste erkannt');
-            playSound('180.wav');
+            playSound(getSoundFile('score', 180));
         }
     });
 
+ // Golden Caller – Auswahlmenü
+function createCallerMenu() {
+
+    if (document.getElementById('golden-caller-menu')) return;
+
+    const menu = document.createElement('div');
+    menu.id = 'golden-caller-menu';
+
+    menu.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        left: 120px;
+        z-index: 9999;
+        background: #101010;
+        border: 1px solid #d4af37;
+        border-radius: 8px;
+        padding: 5px 12px;
+        color: #d4af37;
+        box-shadow: 0 0 12px rgba(212,175,55,0.3);
+        font-family: Arial, sans-serif;
+    `;
+
+    menu.innerHTML = `
+        <div style="font-size:12px;
+                    font-weight:bold;
+                    margin-bottom:6px;">
+            🔊 GOLDEN CALLER
+        </div>
+
+        <select id="golden-caller-select"
+                style="background:#181818;
+                       color:#d4af37;
+                       border:1px solid #d4af37;
+                       border-radius:4px;
+                       padding:6px;
+                       width:100%;
+                       cursor:pointer;">
+            <option value="RussBray">Russ Bray</option>
+            <option value="DartCounter" disabled>
+                DartCounter (Coming Soon)
+            </option>
+        </select>
+    `;
+
+    document.body.appendChild(menu);
+
+    const select = menu.querySelector('select');
+
+    select.value = activePack;
+
+    select.addEventListener('change', function () {
+        activePack = this.value;
+
+        localStorage.setItem('goldenCallerPack', activePack);
+
+        console.log('[Golden Caller] Aktiv:',
+                    soundPacks[activePack].name);
+
+        playSound(getSoundFile('score', 180));
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', createCallerMenu);
+} else {
+    createCallerMenu();
+}
+    // Golden Caller – Seitenabhängige Position
+function updateCallerMenu() {
+
+    const menu = document.getElementById('golden-caller-menu');
+
+    if (!menu) return;
+
+    const path = location.pathname;
+
+    if (path === '/') {
+
+        menu.style.display = 'block';
+        menu.style.top = '7px';
+menu.style.left = '120px';
+        menu.style.bottom = 'auto';
+
+    } else if (path.startsWith('/lobby/')) {
+
+        menu.style.display = 'block';
+        menu.style.top = 'auto';
+        menu.style.bottom = '20px';
+        menu.style.left = '20px';
+
+    } else {
+
+        menu.style.display = 'none';
+
+    }
+}
+
+setInterval(updateCallerMenu, 300);
     console.log('[Golden Caller] v0.1 geladen');
 
 })();
