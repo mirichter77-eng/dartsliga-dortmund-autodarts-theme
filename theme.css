@@ -1778,3 +1778,23 @@ a[aria-label="Levels"] > svg use {
     border: 1px solid #d4af37 !important;
     color: #000 !important;
 }
+
+/* Golden Referee Bot */
+button[aria-label="Call referee"] {
+    background: rgba(15, 15, 15, 0.95) !important;
+    border-left: 1px solid #d4af37 !important;
+    color: #d4af37 !important;
+}
+
+button[aria-label="Call referee"] svg {
+    color: #d4af37 !important;
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 4px rgba(212,175,55,0.5));
+}
+
+/* Golden Fleet Hunter */
+img[alt="Fleet Hunter"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/battleship-darts.webp") !important;
+    object-fit: cover !important;
+}
+
