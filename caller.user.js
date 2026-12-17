@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Golden Caller
 // @namespace    Dartsliga Dortmund
-// @version      0.2
+// @version      0.3
 // @description  Custom Caller für Autodarts
 // @match        https://play.autodarts.com/*
 // @grant        none
@@ -126,6 +126,8 @@ const audio = new Audio(file);
 }
 
 
+// Schutz vor doppelten Game-On-Ansagen
+const announcedLegs = new Set();
 
 // Automatische Punkteansage
 const OriginalWebSocket = window.WebSocket;
@@ -138,25 +140,38 @@ window.WebSocket = class extends OriginalWebSocket {
             try {
                 const message = JSON.parse(event.data);
 
-                // Golden Caller – Neues Leg
+               // Golden Caller - Neues Leg
 if (
     message.channel === 'autodarts.matches' &&
     message.data?.event === 'game_on' &&
     message.data?.body?.leg > 1
 ) {
-    console.log('[Golden Caller] Game On - Leg:',
-                message.data.body.leg);
+    const matchId = message.data.matchId;
+    const leg = message.data.body.leg;
+    const legKey = `${matchId}:${leg}`;
 
-    playSound(getSoundFile('gameon'));
+    if (!announcedLegs.has(legKey)) {
+        announcedLegs.add(legKey);
+
+        console.log('[Golden Caller] Game On - Leg:', leg);
+        playSound(getSoundFile('gameon'));
+    }
 }
 
-                // Golden Caller – Game On
+// Golden Caller - Game On
 if (
     message.channel === 'autodarts.lobbies' &&
     message.data?.event === 'start'
 ) {
-    console.log('[Golden Caller] Game On');
-    playSound(getSoundFile('gameon'));
+    const matchId = message.data.id;
+    const legKey = `${matchId}:1`;
+
+    if (matchId && !announcedLegs.has(legKey)) {
+        announcedLegs.add(legKey);
+
+        console.log('[Golden Caller] Game On');
+        playSound(getSoundFile('gameon'));
+    }
 }
 
 
@@ -330,6 +345,6 @@ menu.style.left = '120px';
 }
 
 setInterval(updateCallerMenu, 300);
-    console.log('[Golden Caller] v0.1 geladen');
+    console.log('[Golden Caller] v0.3 geladen');
 
 })();
