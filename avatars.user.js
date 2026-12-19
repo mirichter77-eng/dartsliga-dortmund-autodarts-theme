@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dartsliga Dortmund - Golden Player Avatars
 // @namespace    dartsliga-dortmund
-// @version      1.2
+// @version      1.3
 // @description  Custom Black & Gold Player Avatars
 // @match        https://play.autodarts.com/*
 // @grant        none
@@ -21,7 +21,8 @@
         'rené': 'rene.webp',
         'rene': 'rene.webp',
         'gian': 'gia.webp',
-        'gia': 'gia.webp'
+        'gia': 'gia.webp',
+        'donna': 'donna.webp'
     };
 
     function updateAvatars() {
