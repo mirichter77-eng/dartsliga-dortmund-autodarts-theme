@@ -1,7 +1,7 @@
 /* =========================================
    DARTSLIGA DORTMUND
    AUTODARTS BLACK & GOLD THEME
-   Version 1.16
+   Version 1.17
    ========================================= */
 
 /* Gesamthintergrund */
@@ -1806,5 +1806,223 @@ div:has(> img[alt="X01"]) {
 
 div:has(> img[alt="X01"]) > img {
     opacity: 0 !important;
+}
+
+/* Golden Edition – Cricket / Tactics */
+
+div.relative.isolate.overflow-clip:has(> img[alt="Cricket / Taktik"]) {
+    background: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/cricket.webp") center / cover no-repeat !important;
+}
+
+div.relative.isolate.overflow-clip:has(> img[alt="Cricket / Taktik"]) > img {
+    opacity: 0 !important;
+}
+
+/* Golden Edition – Last Orders */
+
+img[alt="Last Orders"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/last-orders.webp") !important;
+    object-fit: cover !important;
+}
+
+/* Golden Edition – Retro Combat */
+
+img[alt="Retro Combat"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/retro-combat.webp") !important;
+    object-fit: cover !important;
+}
+
+/* Golden Edition - Cannon Clash */
+
+img[alt="Cannon Clash"] {
+    content: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/cannon-clash.webp") !important;
+    object-fit: cover !important;
+}
+
+/* Golden Edition - Killer */
+
+div.relative.isolate.overflow-clip:has(> img[alt="Killer"]) {
+    background: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/killer.webp") center center / cover no-repeat !important;
+}
+
+div.relative.isolate.overflow-clip:has(> img[alt="Killer"]) > img {
+    display: none !important;
+}
+
+/* Golden Edition - Shanghai */
+
+div.relative.isolate.overflow-clip:has(> img[alt="Shanghai"]) {
+    background: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/shanghai.webp") center center / cover no-repeat !important;
+}
+
+div.relative.isolate.overflow-clip:has(> img[alt="Shanghai"]) > img {
+    display: none !important;
+}
+
+/* Golden Edition - Gotcha */
+
+div.relative.isolate.overflow-clip:has(> img[alt="Gotcha"]) {
+    background: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/gotcha.webp") center center / cover no-repeat !important;
+}
+
+div.relative.isolate.overflow-clip:has(> img[alt="Gotcha"]) > img {
+    display: none !important;
+}
+
+/* Golden Edition - Bermuda */
+
+div.relative.isolate.overflow-clip:has(> img[alt="Bermuda"]) {
+    background: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/bermuda.webp") center center / cover no-repeat !important;
+}
+
+div.relative.isolate.overflow-clip:has(> img[alt="Bermuda"]) > img {
+    display: none !important;
+}
+
+/* ========================================
+   GOLDEN EDITION - TRAININGSMODI
+   ======================================== */
+
+/* Einheitlicher Hintergrund und Goldrahmen */
+div.relative.isolate.overflow-clip:has(> img:is(
+    [alt="Count Up"],
+    [alt="Around the Clock" i],
+    [alt="Zufälliges Checkout" i],                                                                                                         [alt="Round the World" i],
+    [alt="Segmenttraining" i],
+    [alt="Bob's 27" i],
+    [alt="121"]
+)) {
+    background: linear-gradient(
+        135deg,
+        #080808,
+        #302510,
+        #101010
+    ) !important;
+
+    box-shadow: inset 0 0 0 1px #d4af37 !important;
+}
+
+/* Ursprüngliche Hintergrundgrafiken ausblenden */
+div.relative.isolate.overflow-clip:has(> img:is(
+    [alt="Count Up"],
+    [alt="Around the Clock" i],
+    [alt="Zufälliges Checkout" i],
+    [alt="Round the World" i],
+    [alt="Segmenttraining" i],
+    [alt="Bob's 27" i],
+    [alt="121"]
+)) > img[alt=""] {
+    display: none !important;
+}
+
+/* Originalschriftzüge gold einfärben */
+img:is(
+    [alt="Count Up"],
+    [alt="Around the Clock" i],
+    [alt="Zufälliges Checkout" i],
+    [alt="Round the World" i],
+    [alt="Segmenttraining" i],
+    [alt="Bob's 27" i],
+    [alt="121"]
+) {
+    filter: brightness(0) saturate(100%)
+        invert(76%) sepia(48%) saturate(650%)
+        hue-rotate(5deg) brightness(95%)
+        contrast(90%) !important;
+}
+
+/* Goldener Hover-Effekt */
+div.relative.isolate.overflow-clip:has(> img:is(
+    [alt="Count Up"],
+    [alt="Around the Clock" i],
+    [alt="Zufälliges Checkout" i],
+    [alt="Round the World" i],
+    [alt="Segmenttraining" i],
+    [alt="Bob's 27" i],
+    [alt="121"]
+)):hover {
+    box-shadow:
+        inset 0 0 0 2px #d4af37,
+        0 0 15px #d4af3766 !important;
+}
+
+/* Golden Edition - Mehrfarbige Trainingsschriftzüge */
+
+img:is(
+    [alt="Zufälliges Checkout" i],
+    [alt="Bob's 27" i]
+) {
+    filter: grayscale(100%) sepia(100%)
+            saturate(250%) !important;
+}
+
+/* Golden Edition - Lobby Spieleinstellungen */
+
+div.relative.isolate.overflow-clip.rounded-xl.flex-1 {
+    background: linear-gradient(
+        135deg,
+        #080808,
+        #302510,
+        #101010
+    ) !important;
+
+    box-shadow: inset 0 0 0 1px #d4af37 !important;
+}
+
+/* Golden Edition – Lobby Hintergrundebene */
+
+div.relative.isolate.overflow-clip.flex-1 > div.absolute.inset-x-0.top-0.overflow-clip {
+    display: none !important;
+}
+
+/* Golden Edition – Lobby Einstellungsschilder */
+
+div.relative.isolate.overflow-clip.flex-1 div.rounded-full.font-heading.bg-mono-white\/10 {
+    background: rgba(212, 175, 55, 0.12) !important;
+    color: #d4af37 !important;
+    box-shadow: inset 0 0 0 1px #d4af3766 !important;
+}
+
+/* Golden Edition – Lobby Spielmodus-Schriftzüge */
+
+div.relative.isolate.overflow-clip.flex-1 img.min-w-0.object-contain.object-left {
+    filter: brightness(0) saturate(100%)
+        invert(76%) sepia(48%) saturate(650%)
+        hue-rotate(5deg) brightness(95%)
+        contrast(90%) !important;
+}
+
+/* Golden Edition – Lobby Einstellungsbuttons */
+
+div.relative.isolate.overflow-clip.flex-1 button[data-slot="button"].border-muted-foreground {
+    border: 1px solid #d4af37 !important;
+    background: linear-gradient(135deg, #080808, #302510, #101010) !important;
+    color: #ffffff !important;
+}
+
+/* Goldener Hover-Effekt */
+
+div.relative.isolate.overflow-clip.flex-1 button[data-slot="button"].border-muted-foreground:hover {
+    background: #403210 !important;
+    border-color: #ffd700 !important;
+    box-shadow: 0 0 10px #d4af3766 !important;
+}
+
+/* Golden Edition - Ausbullen Spielerspalte */
+
+div.relative.isolate.bg-paleberry-diagonal.w-68 {
+    background: linear-gradient(
+        135deg,
+        #080808,
+        #302510,
+        #101010
+    ) !important;
+    box-shadow: inset -1px 0 0 #d4af37 !important;
+}
+
+/* Golden Edition - Ausbullen Avatarrahmen */
+
+div.bg-paleberry-diagonal.w-68 div.rounded-full.border-2:has(> span[data-slot="avatar"]) {
+    border-color: #d4af37 !important;
 }
 
