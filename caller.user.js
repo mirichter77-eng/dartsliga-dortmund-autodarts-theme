@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Golden Caller
 // @namespace    Dartsliga Dortmund
-// @version      0.3
+// @version      0.4
 // @description  Custom Caller für Autodarts
 // @match        https://play.autodarts.com/*
 // @grant        none
@@ -127,7 +127,12 @@ const audio = new Audio(file);
 
 
 // Schutz vor doppelten Game-On-Ansagen
-const announcedLegs = new Set();
+    const announcedLegs = new Set();
+
+
+    // Golden Caller – Bull-Off Verwaltung
+const matchVariants = new Map();
+const announcedBullWinners = new Set();
 
 // Automatische Punkteansage
 const OriginalWebSocket = window.WebSocket;
@@ -139,12 +144,45 @@ window.WebSocket = class extends OriginalWebSocket {
         this.addEventListener('message', function (event) {
             try {
                 const message = JSON.parse(event.data);
+                // Golden Caller – Spielmodus beim Lobby-Start erfassen
+if (
+    message.channel === 'autodarts.lobbies' &&
+    message.data?.event === 'start'
+) {
+    const matchId = message.data.id;
+    const variant = message.data.body?.variant;
+
+    if (matchId && variant) {
+        matchVariants.set(matchId, variant);
+
+        console.log('[Golden Caller] Spielmodus:', variant);
+    }
+}
+
+               // Golden Caller – Spielmodus aktualisieren
+if (
+    message.channel === 'autodarts.matches' &&
+    message.topic?.endsWith('.state')
+) {
+    const matchId = message.data?.id;
+    const variant = message.data?.variant;
+
+    if (matchId && variant) {
+        matchVariants.set(matchId, variant);
+    }
+}
+                if (
+    message.channel === 'autodarts.matches' ||
+    message.channel === 'autodarts.lobbies'
+) {
+    console.log('[Golden Caller DEBUG]', message);
+}
 
                // Golden Caller - Neues Leg
 if (
     message.channel === 'autodarts.matches' &&
     message.data?.event === 'game_on' &&
-    message.data?.body?.leg > 1
+    message.data?.body?.leg >= 1
 ) {
     const matchId = message.data.matchId;
     const leg = message.data.body.leg;
@@ -161,7 +199,8 @@ if (
 // Golden Caller - Game On
 if (
     message.channel === 'autodarts.lobbies' &&
-    message.data?.event === 'start'
+    message.data?.event === 'start' &&
+    message.data?.body?.variant !== 'Bull-off'
 ) {
     const matchId = message.data.id;
     const legKey = `${matchId}:1`;
@@ -195,11 +234,26 @@ if (
     }
 }
 
+// Golden Caller - Bull-Off Gewinner
+if (
+    message.channel === 'autodarts.matches' &&
+    message.data?.event === 'game_shot' &&
+    matchVariants.get(message.data.matchId) === 'Bull-off'
+) {
+    const matchId = message.data.matchId;
+
+    if (!announcedBullWinners.has(matchId)) {
+        announcedBullWinners.add(matchId);
+
+        console.log('[Golden Caller] Bull-Off gewonnen', message.data);
+    }
+}
 
 // Game Shot und Matchgewinn
 if (
     message.channel === 'autodarts.matches' &&
-    message.data?.event === 'game_shot'
+    message.data?.event === 'game_shot' &&
+    matchVariants.get(message.data.matchId) !== 'Bull-off'
 ) {
     const type = message.data?.body?.type;
 
@@ -212,10 +266,11 @@ if (
     }
 }
 
-                if (
-                    message.channel === 'autodarts.matches' &&
-                    message.data?.event === 'turn_end'
-                ) {
+    if (
+        message.channel === 'autodarts.matches' &&
+        message.data?.event === 'turn_end' &&
+        matchVariants.get(message.data.matchId) !== 'Bull-off'
+) {
                     const points = message.data?.body?.points;
 
                     if (
