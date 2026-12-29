@@ -1798,3 +1798,13 @@ img[alt="Fleet Hunter"] {
     object-fit: cover !important;
 }
 
+/* Golden Edition – X01 Spielgrafik */
+
+div:has(> img[alt="X01"]) {
+    background: url("https://raw.githubusercontent.com/mirichter77-eng/dartsliga-dortmund-autodarts-theme/main/x01.webp") center / cover no-repeat !important;
+}
+
+div:has(> img[alt="X01"]) > img {
+    opacity: 0 !important;
+}
+
